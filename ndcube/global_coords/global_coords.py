@@ -8,7 +8,7 @@ from ndcube.utils.wcs import validate_physical_types
 __all__ = ['GlobalCoords']
 
 
-class GlobalCoords(Mapping):
+class GlobalCoords():
     """
     A structured representation of coordinate information applicable to a whole NDCube.
 
