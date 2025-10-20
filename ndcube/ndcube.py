@@ -126,6 +126,7 @@ class NDCubeABC(astropy.nddata.NDData, metaclass=NDCubeMetaClass):
         result: `ndcube.NDCube`
 
         """
+        raise NotImplementedError("Subclasses must implement crop_by_values method")
 
 
 class NDCubeBase(NDCubeSlicingMixin, NDCubeABC):
