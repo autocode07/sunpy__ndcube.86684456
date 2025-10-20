@@ -35,10 +35,12 @@ class NDCubeMetaClass(abc.ABCMeta):
 class NDCubeABC(astropy.nddata.NDData, metaclass=NDCubeMetaClass):
 
     @abc.abstractproperty
+    @abc.abstractproperty
     def dimensions(self):
         """
         The array dimensions of the cube.
         """
+        return u.Quantity(self.data.shape, unit=u.pix)
 
     @abc.abstractmethod
     def crop(self, lower_corner, upper_corner, wcs=None):
