@@ -339,9 +339,9 @@ class NDCubeBase(NDCubeSlicingMixin, NDCubeABC):
         # Ensure it's a list, not a tuple or bare SkyCoords object
         if not isinstance(axes_coords, list):
             if isinstance(axes_coords, tuple):
-                axes_coords = list(axes_coords)
-            else:
                 axes_coords = [axes_coords]
+            else:
+                axes_coords = list(axes_coords)
 
         object_names = np.array([wao_comp[0] for wao_comp in wcs.low_level_wcs.world_axis_object_components])
         unique_obj_names = utils.misc.unique_sorted(object_names)
