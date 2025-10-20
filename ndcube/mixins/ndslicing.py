@@ -16,12 +16,8 @@ class NDCubeSlicingMixin(NDSlicingMixin):
         This method calls ``_slice`` and then constructs a new object
         using the kwargs returned by ``_slice``.
         """
-        if item is None or (isinstance(item, tuple) and None in item):
-            raise IndexError("None indices not supported")
-
-        sliced_cube = super().__getitem__(item)
-        sliced_cube._global_coords._internal_coords = self._global_coords._internal_coords
-        return sliced_cube
+        kwargs = self._slice(item)
+        return self.__class__(**kwargs)
 
     def _slice(self, item):
         """Construct a set of keyword arguments to initialise a new (sliced)
