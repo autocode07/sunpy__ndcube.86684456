@@ -128,7 +128,7 @@ class NDCubeABC(astropy.nddata.NDData, metaclass=NDCubeMetaClass):
         """
 
 
-class NDCubeBase(NDCubeSlicingMixin, NDCubeABC):
+class NDCubeBase(NDCubeABC):
     """
     Class representing N-D data described by a single array and set of WCS transformations.
 
